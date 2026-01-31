@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Observer - Hero Section</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #050505;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        #canvas1 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            /* Um gradiente sutil para dar profundidade ao fundo */
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #000000 100%);
+        }
+
+        /* UI Styles */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.3);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .title-glitch {
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+            color: #fff;
+            text-shadow: 2px 2px 0px #0ea5e9;
+        }
+
+        /* Animação de glitch sutil no texto */
+        .title-glitch::before, .title-glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+
+        .title-glitch::before {
+            color: #f0f;
+            z-index: -1;
+            animation: glitch-anim-1 3s infinite linear alternate-reverse;
+        }
+
+        .title-glitch::after {
+            color: #0ff;
+            z-index: -2;
+            animation: glitch-anim-2 2s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim-1 {
+            0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 1px); }
+            20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); }
+            40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 2px); }
+            60% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); }
+            80% { clip-path: inset(10% 0 70% 0); transform: translate(-1px, 1px); }
+            100% { clip-path: inset(30% 0 20% 0); transform: translate(1px, -1px); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -1px); }
+            20% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, 2px); }
+            40% { clip-path: inset(30% 0 20% 0); transform: translate(2px, 1px); }
+            60% { clip-path: inset(10% 0 80% 0); transform: translate(-1px, -2px); }
+            80% { clip-path: inset(50% 0 30% 0); transform: translate(1px, 2px); }
+            100% { clip-path: inset(20% 0 70% 0); transform: translate(-2px, 1px); }
+        }
+
+        .cyber-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+        }
+        
+        .cyber-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.6);
+        }
+
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-start relative">
+
+    <canvas id="canvas1"></canvas>
+    
+    <!-- Efeito de Vinheta e Scanlines -->
+    <div class="absolute inset-0 pointer-events-none" 
+         style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 2px, 3px 100%; z-index: 1;">
+    </div>
+
+    <!-- Conteúdo -->
+    <div class="relative z-10 container mx-auto px-6 md:px-12 flex items-center h-full">
+        <div class="max-w-2xl">
+            <div class="mb-4 flex items-center space-x-2">
+                <div class="h-1 w-8 bg-sky-500"></div>
+                <span class="text-sky-400 tracking-[0.3em] text-sm font-bold uppercase">System Online</span>
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-black text-white mb-6 leading-none title-glitch" data-text="THE OBSERVER">
+                THE <br/>OBSERVER
+            </h1>
+            
+            <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-lg leading-relaxed border-l-2 border-gray-700 pl-6">
+                Uma entidade digital autônoma. Não é vídeo, não é GIF. É código puro reagindo à sua presença em tempo real. Aproxime-se.
+            </p>
+
+            <div class="flex flex-wrap gap-6">
+                <button class="cyber-btn bg-sky-600 text-white px-8 py-4 font-bold tracking-wider hover:bg-sky-500">
+                    INICIAR SISTEMA
+                </button>
+                <button class="px-8 py-4 text-sky-400 border border-sky-500/30 hover:bg-sky-500/10 font-bold tracking-wider transition-all uppercase text-sm">
+                    Ver Código Fonte
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- UI Overlay Elements -->
+    <div class="absolute top-10 right-10 z-10 hidden md:block">
+        <div class="text-right">
+            <div class="text-xs text-gray-500 uppercase tracking-widest mb-1">Status do Núcleo</div>
+            <div class="text-sky-400 font-mono text-xl">ATIVO // 98.4%</div>
+        </div>
+    </div>
+
+    <div class="absolute bottom-10 right-10 z-10 hidden md:block">
+        <div class="flex gap-2">
+            <div class="w-2 h-12 bg-sky-900/50 animate-pulse"></div>
+            <div class="w-2 h-8 bg-sky-800/50 animate-pulse" style="animation-delay: 0.2s"></div>
+            <div class="w-2 h-16 bg-sky-600/50 animate-pulse" style="animation-delay: 0.1s"></div>
+            <div class="w-2 h-6 bg-sky-700/50 animate-pulse" style="animation-delay: 0.3s"></div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * THE OBSERVER - PROCEDURAL ENTITY ENGINE
+         * Baseado em Inverse Kinematics (IK) e Sistemas de Partículas
+         */
+
+        const canvas = document.getElementById('canvas1');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let entity;
+        let particles = [];
+        
+        // Configurações do Mouse
+        const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        
+        // Utilitários Matemáticos
+        const PI2 = Math.PI * 2;
+        const dist = (x1, y1, x2, y2) => Math.hypot(x1 - x2, y1 - y2);
+        const lerp = (start, end, amt) => (1 - amt) * start + amt * end;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        window.addEventListener('mousemove', e => {
+            // Suavização do movimento do mouse para a entidade não "pular"
+            mouse.targetX = e.clientX;
+            mouse.targetY = e.clientY;
+        });
+
+        // Inicializa mouse no centro
+        mouse.targetX = width * 0.7;
+        mouse.targetY = height * 0.5;
+
+        // --- CLASSE DE SEGMENTO (TENTÁCULO) ---
+        class Segment {
+            constructor(parent, size, angle, range, color) {
+                this.parent = parent; // O segmento anterior (ou o corpo)
+                this.x = parent.x;
+                this.y = parent.y;
+                this.size = size;
+                this.angle = angle;
+                this.selfAngle = angle;
+                this.range = range; // Distância entre segmentos
+                this.color = color;
+                
+                // Física secundária (sway/respiração)
+                this.phase = Math.random() * PI2;
+                this.oscillationSpeed = 0.03 + Math.random() * 0.02;
+            }
+
+            update(targetX, targetY) {
+                // Cálculo de Inverse Kinematics (arrastando o segmento)
+                let dx = targetX - this.x;
+                let dy = targetY - this.y;
+                this.angle = Math.atan2(dy, dx);
+                
+                // Calcular posição alvo baseada no ângulo
+                targetX = targetX - Math.cos(this.angle) * this.range;
+                targetY = targetY - Math.sin(this.angle) * this.range;
+
+                // Move para a nova posição (com um pouco de "lag" para peso)
+                this.x = lerp(this.x, targetX, 0.4);
+                this.y = lerp(this.y, targetY, 0.4);
+
+                // Adiciona movimento orgânico "ocioso"
+                this.phase += this.oscillationSpeed;
+                this.x += Math.cos(this.phase) * 0.5;
+                this.y += Math.sin(this.phase) * 0.5;
+            }
+
+            draw(ctx) {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+
+                // Desenho do segmento (estilo bio-mecânico)
+                
+                // Brilho Neon
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = this.color;
+                
+                // Osso central
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(this.range, 0);
+                ctx.strokeStyle = this.color;
+                ctx.lineWidth = this.size * 0.5;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+
+                // Articulação ("Joint")
+                ctx.beginPath();
+                ctx.arc(0, 0, this.size, 0, PI2);
+                ctx.fillStyle = '#0f172a'; // Cor escura do núcleo
+                ctx.fill();
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                ctx.restore();
+            }
+        }
+
+        // --- CLASSE DE TENTÁCULO (Conjunto de segmentos) ---
+        class Tentacle {
+            constructor(x, y, numSegments, length, colorBase) {
+                this.x = x;
+                this.y = y;
+                this.segments = [];
+                this.numSegments = numSegments;
+                this.colorBase = colorBase;
+
+                // Cria a cadeia de segmentos
+                let parent = { x: this.x, y: this.y };
+                for (let i = 0; i < numSegments; i++) {
+                    // Segmentos diminuem de tamanho na ponta
+                    let size = 6 - (i / numSegments) * 4; 
+                    let color = i % 2 === 0 ? colorBase : '#ffffff'; // Alterna cores
+                    if(i === numSegments - 1) color = '#ff0055'; // Ponta vermelha
+                    
+                    this.segments.push(new Segment(parent, size, 0, length, colorBase));
+                    parent = this.segments[i];
+                }
+            }
+
+            update(headX, headY) {
+                // O primeiro segmento segue a "Cabeça" da entidade
+                // IK reverso: calculamos do último para o primeiro, mas aqui vamos usar
+                // um método "drag" simplificado onde a base segue a cabeça.
+                
+                // Atualiza a posição da base do tentáculo (que está presa na cabeça)
+                let totalDragX = headX;
+                let totalDragY = headY;
+
+                // Atualiza cada segmento para seguir o anterior
+                for (let i = 0; i < this.segments.length; i++) {
+                    let segment = this.segments[i];
+                    
+                    // Se for o primeiro, segue as coordenadas passadas
+                    if (i === 0) {
+                        segment.update(totalDragX, totalDragY);
+                    } else {
+                        // Se não, segue o segmento anterior
+                        let prev = this.segments[i-1];
+                        segment.update(prev.x, prev.y);
+                    }
+                }
+            }
+
+            draw(ctx) {
+                for (let segment of this.segments) {
+                    segment.draw(ctx);
+                }
+            }
+        }
+
+        // --- A ENTIDADE PRINCIPAL ---
+        class Entity {
+            constructor() {
+                this.x = width / 2;
+                this.y = height / 2;
+                this.vx = 0;
+                this.vy = 0;
+                this.radius = 40;
+                this.angle = 0;
+                this.tentacles = [];
+                
+                // Criar múltiplos tentáculos
+                const tentacleCount = 12; // 8 Pernas/Tentáculos
+                for(let i=0; i<tentacleCount; i++) {
+                    const length = 15 + Math.random() * 10;
+                    const segments = 15 + Math.floor(Math.random() * 10);
+                    this.tentacles.push(new Tentacle(this.x, this.y, segments, length, '#0ea5e9')); // Sky Blue
+                }
+            }
+
+            update() {
+                // Movimento fluído em direção ao mouse (Lerp com Easing)
+                // Adicionamos um pouco de "flutuação" com senoide
+                
+                // Calcula distância até o mouse
+                let dx = mouse.targetX - this.x;
+                let dy = mouse.targetY - this.y;
+                
+                // Velocidade baseada na distância (acelera quando longe)
+                this.vx = dx * 0.04; 
+                this.vy = dy * 0.04;
+
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Oscilação suave (respiração/levitação)
+                this.y += Math.sin(Date.now() * 0.002) * 1.5;
+
+                // Atualizar tentáculos
+                // Espalha a base dos tentáculos ao redor do corpo
+                for(let i=0; i<this.tentacles.length; i++) {
+                    let angleOffset = (PI2 / this.tentacles.length) * i + (Date.now() * 0.0005);
+                    
+                    // Ponto de anexo do tentáculo no corpo (orbita o centro)
+                    let attachX = this.x + Math.cos(angleOffset) * (this.radius * 0.8);
+                    let attachY = this.y + Math.sin(angleOffset) * (this.radius * 0.8);
+                    
+                    // Tentáculos tentam "arrastar" para trás do movimento
+                    // Isso dá a sensação de nado ou propulsão
+                    let lagX = attachX - (this.vx * 2);
+                    let lagY = attachY - (this.vy * 2);
+
+                    this.tentacles[i].update(attachX, attachY);
+                }
+
+                // Gerar partículas de rastro (exaustão do motor)
+                if (Math.random() > 0.2) {
+                    particles.push(new Particle(this.x, this.y, this.vx, this.vy));
+                }
+            }
+
+            draw(ctx) {
+                // Desenhar tentáculos atrás do corpo
+                for(let t of this.tentacles) {
+                    t.draw(ctx);
+                }
+
+                // Desenhar Corpo (O Núcleo)
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                
+                // Rotação do corpo baseada na velocidade
+                let speed = Math.sqrt(this.vx*this.vx + this.vy*this.vy);
+                let angle = Math.atan2(this.vy, this.vx);
+                if (speed > 1) ctx.rotate(angle);
+                else ctx.rotate(Date.now() * 0.001); // Gira devagar quando parado
+
+                // Glow externo
+                ctx.shadowBlur = 50;
+                ctx.shadowColor = '#0ea5e9';
+
+                // Casco Principal
+                ctx.beginPath();
+                ctx.arc(0, 0, this.radius, 0, PI2);
+                ctx.fillStyle = '#0f172a';
+                ctx.fill();
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                // Detalhes internos (O Olho)
+                ctx.beginPath();
+                ctx.arc(0, 0, this.radius * 0.5, 0, PI2);
+                ctx.fillStyle = '#000';
+                ctx.fill();
+
+                // Íris Brilhante
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = '#fff';
+                ctx.beginPath();
+                let eyeOffset = Math.sin(Date.now() * 0.01) * 5;
+                ctx.arc(eyeOffset, 0, this.radius * 0.2, 0, PI2);
+                ctx.fillStyle = '#fff';
+                ctx.fill();
+
+                // Anéis rotativos (HUD tecnológico ao redor)
+                ctx.rotate(Date.now() * -0.002);
+                ctx.beginPath();
+                ctx.arc(0, 0, this.radius + 15, 0, PI2 * 0.7);
+                ctx.strokeStyle = 'rgba(14, 165, 233, 0.5)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.restore();
+            }
+        }
+
+        // --- SISTEMA DE PARTÍCULAS (AMBIENTE E RASTRO) ---
+        class Particle {
+            constructor(x, y, vx, vy) {
+                this.x = x + (Math.random() - 0.5) * 20;
+                this.y = y + (Math.random() - 0.5) * 20;
+                this.size = Math.random() * 3;
+                this.life = 100;
+                this.decay = Math.random() * 2 + 1;
+                // Partículas vão na direção oposta ao movimento da entidade
+                this.vx = -vx * 0.5 + (Math.random() - 0.5);
+                this.vy = -vy * 0.5 + (Math.random() - 0.5);
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.life -= this.decay;
+                this.size *= 0.95;
+            }
+
+            draw(ctx) {
+                ctx.save();
+                ctx.globalAlpha = this.life / 100;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, PI2);
+                ctx.fillStyle = '#38bdf8';
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Partículas de fundo (Poeira digital)
+        let dustParticles = [];
+        for(let i=0; i<50; i++) {
+            dustParticles.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                size: Math.random() * 2,
+                speed: Math.random() * 0.5
+            });
+        }
+
+        // Inicialização
+        function init() {
+            entity = new Entity();
+        }
+
+        // Loop de Animação
+        function animate() {
+            // Rastro suave (Motion Blur)
+            ctx.fillStyle = 'rgba(5, 5, 5, 0.2)'; // Alpha baixo cria o rastro
+            ctx.fillRect(0, 0, width, height);
+
+            // Atualiza mouse suave
+            mouse.x = lerp(mouse.x, mouse.targetX, 0.1);
+            mouse.y = lerp(mouse.y, mouse.targetY, 0.1);
+
+            // Desenhar poeira de fundo
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            for(let d of dustParticles) {
+                d.y -= d.speed;
+                if(d.y < 0) d.y = height;
+                ctx.beginPath();
+                ctx.arc(d.x, d.y, d.size, 0, PI2);
+                ctx.fill();
+            }
+
+            // Atualiza e desenha partículas da entidade
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw(ctx);
+                if (particles[i].life <= 0) particles.splice(i, 1);
+            }
+
+            // A Entidade
+            entity.update();
+            entity.draw(ctx);
+
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+
+    </script>
+</body>
+</html>
